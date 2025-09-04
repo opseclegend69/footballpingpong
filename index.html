@@ -2,14 +2,14 @@
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Football Pingpong Simulation</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
 
     body {
       margin: 0;
-      background: linear-gradient(135deg, #0b3d91, #1a8cff);
+      background-image: url(ultras.png);
       font-family: 'Montserrat', sans-serif;
       color: #f0f0f0;
       height: 100vh;
@@ -421,7 +421,7 @@
     </div>
   </div>
 
-  <canvas id="field" width="600" height="600" aria-label="Football Field"></canvas>
+  <canvas id="field" aria-label="Football Field"></canvas>
 
 </div>
 
@@ -446,8 +446,14 @@
   const awayColorBlock = document.getElementById('awayColorBlock');
   const scoreDisplay = document.getElementById('score');
   const timerDisplay = document.getElementById('timer');
-  const canvas = document.getElementById('field');
-  const ctx = canvas.getContext('2d');
+const canvas = document.getElementById("field");
+const ctx = canvas.getContext("2d");
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
   const ballImage = new Image();
   ballImage.src = 'https://static.vecteezy.com/system/resources/thumbnails/013/362/736/small/football-soccer-transparent-free-png.png';
   const fulltimePopup = document.getElementById('fulltimePopup');
@@ -480,7 +486,7 @@
     vy: 0,
   };
 
-  let matchDuration = 45 * 1000; // 45 seconds real time
+  let matchDuration =  60 * 1000; // 60 seconds real time
   let matchStartTime = null;
   let matchEnded = false;
   let isPaused = false;
@@ -829,4 +835,3 @@ pauseBtn.addEventListener('click', () => {
 
 </body>
 </html>
-
